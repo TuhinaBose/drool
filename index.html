@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>drool. — Three-Step Craving Studio</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,700;9..144,800;9..144,900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Top Navigation -->
+    <header class="topbar">
+      <button type="button" class="brand" id="brandHomeBtn" aria-label="drool home">
+        <span class="brand-mark" aria-hidden="true">
+          <svg viewBox="0 0 36 36" width="32" height="32">
+            <path
+              d="M18 3C18 3 29 14.5 29 22C29 28.0751 24.0751 33 18 33C11.9249 33 7 28.0751 7 22C7 14.5 18 3 18 3Z"
+              fill="#E84A27"
+            />
+            <path
+              d="M14 21.5C14 24.5 15.8 27 18.5 27.5"
+              stroke="#FFF8F0"
+              stroke-width="2.6"
+              stroke-linecap="round"
+              fill="none"
+            />
+            <circle cx="22.5" cy="18.5" r="2" fill="#F4A226" />
+          </svg>
+        </span>
+        <span class="brand-text">drool<span class="brand-dot">.</span></span>
+      </button>
+
+      <!-- Three-Step Progress Stepper -->
+      <nav class="stepper" aria-label="Three-step food builder">
+        <button type="button" class="step-pill is-active" data-step="1" id="stepNav1">
+          <span class="step-num">01</span>
+          <span class="step-label">Crave</span>
+        </button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button type="button" class="step-pill" data-step="2" id="stepNav2" disabled>
+          <span class="step-num">02</span>
+          <span class="step-label">Craft</span>
+        </button>
+        <span class="step-connector" aria-hidden="true"></span>
+        <button type="button" class="step-pill" data-step="3" id="stepNav3" disabled>
+          <span class="step-num">03</span>
+          <span class="step-label">Devour</span>
+        </button>
+      </nav>
+
+      <div class="topbar-actions">
+        <button type="button" class="saved-btn" id="openSavedBtn">
+          <span aria-hidden="true">♥</span>
+          <span>Saved</span>
+          <span class="saved-count" id="savedCountBadge">0</span>
+        </button>
+      </div>
+    </header>
+
+    <main class="main-stage">
+      <!-- STEP 1: CRAVE -->
+      <section class="step-panel is-visible" id="panelStep1" aria-labelledby="step1Title">
+        <div class="hero-header">
+          <div class="eyebrow">Step 01 · Pick Your Craving</div>
+          <h1 id="step1Title" class="display-title">
+            What’s making you <em>drool</em> right now?
+          </h1>
+          <p class="hero-sub">
+            Choose a signature base dish to unlock the flavor studio, dial in your drip &amp; crunch, and claim it hot or cook it in minutes.
+          </p>
+
+          <div class="vibe-filters" role="tablist" aria-label="Filter cravings by vibe">
+            <button type="button" class="vibe-chip is-selected" data-vibe="all" role="tab" aria-selected="true">All Cravings</button>
+            <button type="button" class="vibe-chip" data-vibe="spicy" role="tab" aria-selected="false">🌶️ Spicy Heat</button>
+            <button type="button" class="vibe-chip" data-vibe="cheesy" role="tab" aria-selected="false">🧀 Melty &amp; Rich</button>
+            <button type="button" class="vibe-chip" data-vibe="crispy" role="tab" aria-selected="false">⚡ Extra Crunch</button>
+            <button type="button" class="vibe-chip" data-vibe="umami" role="tab" aria-selected="false">🍜 Deep Umami</button>
+          </div>
+        </div>
+
+        <div class="craving-grid" id="cravingGrid"></div>
+
+        <div class="step-footer-bar">
+          <div class="selected-preview-mini" id="step1SelectionSummary">
+            Pick a dish above to start crafting
+          </div>
+          <button type="button" class="primary-cta" id="toStep2Btn" disabled>
+            <span>Craft This Bite</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 2: CRAFT -->
+      <section class="step-panel" id="panelStep2" aria-labelledby="step2Title" hidden>
+        <div class="craft-header">
+          <div>
+            <div class="eyebrow">Step 02 · Craft Your Bite</div>
+            <h2 id="step2Title" class="section-title">Dial in every layer</h2>
+          </div>
+          <div class="craft-dish-badge" id="craftDishBadge"></div>
+        </div>
+
+        <div class="craft-workspace">
+          <!-- Left: Live Visual Plate & Flavor Telemetry -->
+          <div class="craft-stage-card">
+            <div class="plate-stage">
+              <div class="drool-meter-pill">
+                <span>Drool Index</span>
+                <strong id="droolScoreValue">84%</strong>
+              </div>
+              <div class="svg-plate-wrap" id="liveDishPreview" aria-live="polite"></div>
+              <div class="custom-bite-caption" id="liveBiteCaption"></div>
+            </div>
+
+            <div class="flavor-telemetry">
+              <div class="telemetry-title">Live Bite Profile</div>
+              <div class="flavor-bars">
+                <div class="flavor-row">
+                  <span>Heat</span>
+                  <div class="bar-track"><div class="bar-fill heat" id="barHeat"></div></div>
+                  <strong id="valHeat">0%</strong>
+                </div>
+                <div class="flavor-row">
+                  <span>Crunch</span>
+                  <div class="bar-track"><div class="bar-fill crunch" id="barCrunch"></div></div>
+                  <strong id="valCrunch">0%</strong>
+                </div>
+                <div class="flavor-row">
+                  <span>Umami</span>
+                  <div class="bar-track"><div class="bar-fill umami" id="barUmami"></div></div>
+                  <strong id="valUmami">0%</strong>
+                </div>
+                <div class="flavor-row">
+                  <span>Richness</span>
+                  <div class="bar-track"><div class="bar-fill richness" id="barRichness"></div></div>
+                  <strong id="valRichness">0%</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Customizer Controls -->
+          <div class="craft-controls-card">
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label">1. Portion Size</label>
+                <span class="control-hint">Affects prep &amp; richness</span>
+              </div>
+              <div class="segmented-row" id="portionGroup"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label">2. Signature Drip &amp; Glaze</label>
+                <span class="control-hint">Pick your sauce coat</span>
+              </div>
+              <div class="sauce-grid" id="sauceGroup"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label">3. Heat Calibration</label>
+                <span class="control-hint" id="heatLabelText">Medium Kick</span>
+              </div>
+              <div class="heat-selector" id="heatGroup" role="radiogroup" aria-label="Heat level"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label">4. Crunch &amp; Finishers</label>
+                <span class="control-hint" id="toppingsCounter">0 / 4 picked</span>
+              </div>
+              <div class="toppings-grid" id="toppingsGroup"></div>
+            </div>
+
+            <div class="control-group">
+              <div class="control-label-row">
+                <label class="control-label" for="customNameInput">5. Name Your Creation (Optional)</label>
+              </div>
+              <input
+                type="text"
+                id="customNameInput"
+                class="text-input"
+                maxlength="42"
+                placeholder="e.g., Midnight Chili Crunch Stack"
+              />
+            </div>
+          </div>
+        </div>
+
+        <div class="step-footer-bar">
+          <button type="button" class="secondary-cta" id="backToStep1Btn">
+            <span aria-hidden="true">←</span>
+            <span>Switch Craving</span>
+          </button>
+          <div class="price-summary-pill">
+            <span>Est. Total</span>
+            <strong id="craftTotalPrice">$14.50</strong>
+            <span class="sep">·</span>
+            <span id="craftPrepTime">14 min</span>
+          </div>
+          <button type="button" class="primary-cta" id="toStep3Btn">
+            <span>Lock It In &amp; Devour</span>
+            <span aria-hidden="true">→</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- STEP 3: DEVOUR -->
+      <section class="step-panel" id="panelStep3" aria-labelledby="step3Title" hidden>
+        <div class="devour-header">
+          <div>
+            <div class="eyebrow">Step 03 · Claim &amp; Devour</div>
+            <h2 id="step3Title" class="section-title">Your custom bite is locked in</h2>
+          </div>
+
+          <div class="mode-switch" role="tablist" aria-label="How do you want to devour">
+            <button type="button" class="mode-tab is-active" data-mode="order" id="modeOrderTab" role="tab" aria-selected="true">
+              🛵 Live Kitchen Drop
+            </button>
+            <button type="button" class="mode-tab" data-mode="cook" id="modeCookTab" role="tab" aria-selected="false">
+              🍳 Cook It Yourself
+            </button>
+          </div>
+        </div>
+
+        <div class="devour-grid">
+          <!-- Left: Creation Card -->
+          <div class="creation-receipt-card">
+            <div class="receipt-visual" id="step3DishPreview"></div>
+            <div class="receipt-body">
+              <div class="receipt-tag-row">
+                <span class="pill-badge" id="step3DroolBadge">94% Drool</span>
+                <span class="pill-badge neutral" id="step3PortionBadge">Double Stack</span>
+              </div>
+              <h3 class="receipt-title" id="step3DishTitle">Dish Name</h3>
+              <p class="receipt-desc" id="step3DishSummary"></p>
+
+              <ul class="receipt-specs" id="step3SpecsList"></ul>
+
+              <div class="receipt-actions">
+                <button type="button" class="secondary-cta full-w" id="saveCreationBtn">
+                  <span>♥ Save to Drool List</span>
+                </button>
+                <button type="button" class="ghost-cta" id="backToStep2Btn">
+                  ← Tweak Layers
+                </button>
+                <button type="button" class="ghost-cta" id="startFreshBtn">
+                  ↻ New Craving
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Right: Interactive Order Tracker OR Interactive Micro-Recipe -->
+          <div class="devour-interactive-card">
+            <!-- Order Mode -->
+            <div id="orderModeView">
+              <div class="tracker-top">
+                <div>
+                  <div class="tracker-label">Live Drool Kitchen</div>
+                  <h3 class="tracker-headline" id="trackerStatusTitle">Firing up the skillet...</h3>
+                </div>
+                <div class="eta-badge">
+                  <span>ETA</span>
+                  <strong id="trackerEtaText">14 min</strong>
+                </div>
+              </div>
+
+              <div class="tracker-progress-track">
+                <div class="tracker-progress-fill" id="trackerProgressFill"></div>
+              </div>
+
+              <ol class="tracker-stages" id="trackerStagesList"></ol>
+
+              <div class="tracker-controls">
+                <button type="button" class="primary-cta" id="advanceStageBtn">
+                  <span>Advance Kitchen Stage</span>
+                  <span aria-hidden="true">⚡</span>
+                </button>
+                <button type="button" class="secondary-cta" id="ringBellBtn" hidden>
+                  <span>🎉 Mark Devoured!</span>
+                </button>
+              </div>
+              <p class="tracker-footnote" id="trackerFootnote">
+                Kitchen stages auto-advance every few seconds, or tap the button above to fast-forward your drop.
+              </p>
+            </div>
+
+            <!-- Cook Mode -->
+            <div id="cookModeView" hidden>
+              <div class="cook-top">
+                <div>
+                  <div class="tracker-label">Tailored Micro-Recipe</div>
+                  <h3 class="tracker-headline" id="cookHeadline">Make it in 3 quick moves</h3>
+                </div>
+                <span class="pill-badge" id="cookTimeBadge">14 min total</span>
+              </div>
+
+              <div class="ingredients-box">
+                <div class="sub-heading">Everything in your bowl/plate</div>
+                <ul class="ingredients-chips" id="cookIngredientsList"></ul>
+              </div>
+
+              <div class="sub-heading">Timed Kitchen Moves</div>
+              <ol class="cook-steps-list" id="cookStepsList"></ol>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Saved Cravings Drawer -->
+    <div class="drawer-backdrop" id="savedBackdrop" hidden></div>
+    <aside class="saved-drawer" id="savedDrawer" aria-label="Saved Drool List" hidden>
+      <div class="drawer-header">
+        <div>
+          <div class="eyebrow">Your Stash</div>
+          <h3>Saved Drool List</h3>
+        </div>
+        <button type="button" class="icon-close-btn" id="closeSavedBtn" aria-label="Close saved list">✕</button>
+      </div>
+      <div class="drawer-list" id="savedListContainer"></div>
+    </aside>
+
+    <!-- Toast Notification -->
+    <div class="toast" id="toastBanner" role="status" aria-live="polite" hidden></div>
+  </div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
