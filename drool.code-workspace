@@ -1,0 +1,13 @@
+{
+  "folders": [
+    {
+      "name": "drool",
+      "path": "."
+    }
+  ],
+  "settings": {
+    "editor.tabSize": 2,
+    "editor.insertSpaces": true,
+    "files.eol": "\n"
+  }
+}

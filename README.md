@@ -17,3 +17,13 @@ node server.js
 ```
 
 Then visit `http://127.0.0.1:3000`.
+
+## Opening in VS Code
+
+Open the folder or `drool.code-workspace` in VS Code:
+
+```bash
+code drool.code-workspace
+```
+
+Use **Run and Debug (`F5`)** → **Start Drool Server (Node)** or **Terminal → Run Task → Start Drool Server** to launch the app directly inside VS Code.
